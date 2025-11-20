@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Your Cart — NutriBoost</title>
+    <link rel="stylesheet" href="../style.css">
+    <script src="script.js" defer></script>
+</head>
+
+<body class="page">
+
+<header class="header">
+    <div class="container header-inner">
+        <a id="logo" href="index.html">
+            <img src="../Assets/logo.png" alt="NutriBoost Logo">
+            <span class="brand-name">NutriBoost Essentials</span>
+        </a>
+    </div>
+</header>
+
+<section class="container">
+    <h1>Shopping Cart</h1>
+
+    <table class="cart-table">
+        <thead>
+        <tr>
+            <th>Item</th>
+            <th>Price</th>
+            <th>Qty</th>
+            <th>Subtotal</th>
+        </tr>
+        </thead>
+
+        <tbody id="cartItems">
+        <!-- Cart items will be dynamically inserted here -->
+        </tbody>
+    </table>
+
+    <div class="totals">
+        <p><strong>Sub-Total:</strong> $0.00</p>
+        <p><strong>Discount:</strong> $0.00</p>
+        <p><strong>Tax:</strong> $0.00</p>
+        <p><strong>Total:</strong> <span id="grandTotal">$0.00</span></p>
+
+        <div class="form-actions">
+            <a href="checkout.html" class="btn">Checkout</a>
+            <button class="btn secondary">Clear All</button>
+        </div>
+    </div>
+
+</section>
+
+<footer class="footer">
+    <div class="container">&copy; 2025 NutriBoost Essentials.</div>
+</footer>
+
+</body>
+</html>

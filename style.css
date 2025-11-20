@@ -1,0 +1,514 @@
+:root
+{
+  /* Color palette */
+  --brand-green: #2E7D32;     /* primary */
+  --brand-accent: #F9A825;    /* accent (sales/highlight) */
+  --bg: #FFFFFF;              /* page background */
+  --muted: #6b6b6b;           /* secondary text */
+  --text: #1A1A1A;            /* primary text */
+  --surface: #F6F8F7;         /* light surfaces */
+  --danger: #C62828;          /* errors */
+  --shadow: 0 6px 20px rgba(26,26,26,0.08);
+
+  /* Spacing & type scale */
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 40px;
+
+  --radius-sm: 6px;
+  --radius-md: 12px;
+
+  --font-sans: "Roboto", Arial, sans-serif;
+  --font-head: "Poppins", sans-serif;
+
+  --max-width: 1200px;
+}
+
+/* =========================
+   Global Reset & Base
+   IA#2: CSS Selectors & Styling
+   ========================= */
+*,
+*::before,
+*::after
+{
+  box-sizing: border-box;
+}
+html,body{
+  height: 100%;
+  margin: 0;
+  font-family: var(--font-sans);
+  color: var(--text);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  line-height: 1.45;
+  font-size: 16px; /* root font size */
+}
+
+/* Headings */
+h1,h2,h3,h4
+{
+  margin: 0 0 var(--space-md) 0;
+  font-family: var(--font-head);
+  color: var(--brand-green);
+  line-height: 1.1;
+}
+h1{ font-size: 2rem; } /* 32px @16px base */
+h2{ font-size: 1.5rem; }
+h3{ font-size: 1.125rem; }
+
+/* Paragraphs & small text */
+p{ margin: 0 0 var(--space-md) 0; color: var(--muted); }
+small{ font-size: .9rem; color: var(--muted); }
+
+/* Links (element selector + pseudo-class) */
+a
+{
+  color: var(--brand-green);
+  text-decoration: none;
+}
+a:hover, a:focus{
+  text-decoration: underline;
+  outline: none;
+}
+
+/* =========================
+   Layout Containers
+   IA#2: Layout & Positioning (Flex/Grid)
+   ========================= */
+.container
+{
+  width: calc(100% - 2*var(--space-md));
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: var(--space-md);
+}
+
+/* Page grid for larger screens */
+.page 
+{
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+/* Header (navbar) */
+.header 
+{
+  background: linear-gradient(90deg, rgba(46,125,50,0.06), transparent);
+  border-bottom: 1px solid #E9EEE9;
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  backdrop-filter: blur(4px);
+}
+.header-inner
+{
+  display: flex; /* Flexbox: aligns logo + nav + actions */
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+  padding: var(--space-sm) 0;
+}
+
+/* Logo (id selector) */
+#logo 
+{
+  display:flex;
+  align-items:center;
+  gap: var(--space-sm);
+}
+#logo img{ height: 44px; width: auto; border-radius: 6px; }
+#logo .brand-name
+{
+  font-family: var(--font-head);
+  font-weight:600;
+  color: var(--brand-green);
+}
+
+/* Primary navigation (class + descendant selectors) */
+.nav 
+{
+  display: none; /* hidden on mobile */
+}
+.nav ul
+{
+  list-style:none; margin:0; padding:0; display:flex; gap: var(--space-lg);
+}
+.nav a
+{
+  padding: var(--space-sm) var(--space-md);
+  border-radius: var(--radius-sm);
+  font-weight: 500;
+}
+.nav a:hover
+{
+  background: var(--surface);
+}
+
+/* Header actions (cart, login) */
+.header-actions
+{
+  display:flex; gap: var(--space-sm); align-items:center;
+}
+.icon-btn
+{
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: var(--space-sm);
+  border-radius: 8px;
+}
+.icon-btn:hover{ background: var(--surface); }
+
+.badge 
+{
+  display:inline-block;
+  min-width: 18px;
+  padding: 2px 6px;
+  font-size: .75rem;
+  background: var(--brand-accent);
+  color: #111;
+  border-radius: 999px;
+  font-weight:700;
+}
+
+/* =========================
+   Hero Section (home)
+   ========================= */
+.hero-banner {
+    width: 100%;
+    text-align: center;
+    margin: 0;
+    padding: 0;
+    margin-bottom: 40px;
+}
+
+.hero-banner-img {
+    width: 100%;
+    height: 420px;
+    object-fit: cover;     
+    display: block;
+}
+
+.hero-banner-text {
+    margin-top: 0px;      
+    background: white;
+    padding: 40px 20px;
+    max-width: 900px;
+    margin-left: auto;
+    margin-right: auto;
+    border-radius: 12px;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+}
+
+.hero-banner-text h1 {
+    font-size: 2.4rem;
+    font-weight: 700;
+    color: var(--brand-green);
+    margin-bottom: 12px;
+}
+
+.hero-banner-text p {
+    font-size: 1.1rem;
+    color: var(--muted);
+    margin-bottom: 24px;
+}
+
+/* Center CTA buttons */
+.hero-banner-text .cta {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+}
+
+/* Mobile adjustments */
+@media (max-width: 700px) {
+    .hero-banner-img {
+        height: 260px;
+    }
+
+    .hero-banner-text {
+        margin-top: -30px;
+        padding: 25px 15px;
+    }
+
+    .hero-banner-text h1 {
+        font-size: 1.9rem;
+    }
+}
+
+/* =========================
+   Product Grid & Cards
+   IA#2: CSS - Layout & Positioning, DOM Manipulation support
+   ========================= */
+.home-featured h2 
+{
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.products 
+{
+  display: grid;
+  justify-content: center; 
+  gap: var(--space-lg);
+  margin-top: var(--space-md);
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  max-width: 1100px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Product Card (class selector) */
+.card 
+{
+  background: white;
+  border-radius: var(--radius-md);
+  padding: var(--space-md);
+  box-shadow: var(--shadow);
+  display:flex;
+  gap: var(--space-md);
+  align-items: center;
+}
+
+/* Image container (descendant) */
+.card .img 
+{
+  flex: 0 0 110px;
+}
+.card img
+{
+  width: 110px;
+  height: 110px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+/* Card details take remaining space */
+.card .details
+{
+  flex: 1;
+}
+.card .title{ font-weight:700; color: var(--text); }
+.card .price
+{
+  font-weight:700;
+  color: var(--brand-green);
+  margin-top: var(--space-sm);
+}
+.card .meta{ color: var(--muted); font-size: .95rem; margin-top: 6px; }
+
+/* Card actions */
+.card .actions
+{
+  display:flex;
+  gap: var(--space-sm);
+  align-items:center;
+}
+
+/* Add to cart button inside card */
+.card .add
+{
+  padding: .5rem .75rem;
+  border-radius: 8px;
+  background: var(--brand-accent);
+  color: #111;
+  font-weight:700;
+  border: none;
+  cursor:pointer;
+}
+
+/* =========================
+   Product detail & filters (desktop)
+   ========================= */
+.filters
+{
+  display:flex;
+  gap: var(--space-md);
+  margin-bottom: var(--space-md);
+  flex-wrap:wrap;
+}
+.filter-btn
+{
+  padding: .4rem .6rem;
+  border-radius: 999px;
+  border:1px solid #E9EEE9;
+  cursor:pointer;
+  background: transparent;
+}
+
+/* =========================
+   Forms (Login / Register / Checkout)
+   IA#2: Forms & Validation UI
+   ========================= */
+.form 
+{
+  background: white;
+  padding: var(--space-md);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow);
+  max-width: 640px;
+  margin: 0 auto;
+}
+.form .row{ display:flex; gap: var(--space-md); margin-bottom: var(--space-md); }
+.form label{ display:block; font-weight:600; margin-bottom: .3rem; color:var(--text); }
+.form input[type="text"],
+.form input[type="email"],
+.form input[type="password"],
+.form input[type="number"],
+.form textarea,
+.form select
+{
+  width: 100%;
+  padding: .6rem .75rem;
+  border: 1px solid #E6EAE6;
+  border-radius: 8px;
+  font-size: .95rem;
+  background: #fff;
+}
+.form textarea{ min-height: 110px; resize: vertical; padding-top:.65rem; }
+
+/* Validation states */
+.input-error 
+{
+  border-color: var(--danger) !important;
+  box-shadow: 0 2px 6px rgba(198,40,40,0.08);
+}
+.error-msg
+{
+  color: var(--danger);
+  font-size: .85rem;
+  margin-top: .35rem;
+}
+
+/* Form actions */
+.form .form-actions{ display:flex; gap: var(--space-sm); justify-content:flex-end; margin-top: var(--space-md); }
+.btn.full{ width: 100%; }
+
+/* =========================
+   Cart Table (Cart Page)
+   IA#2: Cart Page - Calculations & DOM updates
+   ========================= */
+.cart-table
+{
+  width:100%;
+  border-collapse: collapse;
+  margin-bottom: var(--space-md);
+}
+.cart-table th, .cart-table td
+{
+  padding: 12px 10px;
+  border-bottom: 1px solid #F0F3F0;
+  text-align:left;
+}
+.cart-table th{ font-size: .95rem; color: var(--muted); font-weight:600; }
+
+/* totals card */
+.totals
+{
+  background: white;
+  padding: var(--space-md);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow);
+  max-width: 420px;
+}
+
+/* =========================
+   Footer
+   IA#2: Accessibility & Layout
+   ========================= */
+.footer
+{
+  background: #0B0F0B;
+  color: #EAF6EA;
+  padding: var(--space-lg) 0;
+  margin-top: auto;
+}
+.footer .col
+{
+  margin-bottom: var(--space-md);
+}
+
+/* =========================
+   Utilities
+   IA#2: CSS Code Quality (reuse)
+   ========================= */
+.flex { display:flex; align-items:center; gap: var(--space-sm); }
+.center { display:flex; align-items:center; justify-content:center; }
+.hidden { display:none !important; }
+.text-muted { color: var(--muted); }
+.card-sm { padding: var(--space-sm); border-radius: 8px; background: var(--surface); }
+
+/* =========================
+   Responsive Rules
+   IA#2: Responsive Design - mobile & desktop wireframes
+   - Mobile default (mobile-first). Then min-width breakpoints for 600px and 950px
+   ========================= */
+
+/* Medium devices (>=600px) - tablet / small desktop */
+@media (min-width: 600px) 
+{
+  .products { grid-template-columns: repeat(2, 1fr); }
+  .header-inner{ padding: var(--space-md) 0; }
+  .nav{ display:block; }
+  .hero{ text-align:left; align-items:flex-start; padding-left: var(--space-md); padding-right: var(--space-md); }
+  .card{ align-items:flex-start; }
+}
+
+/* Large devices (>=950px) - desktop */
+@media (min-width: 950px) 
+{
+  .products { grid-template-columns: repeat(3, 1fr); }
+  .header-inner{ gap: var(--space-lg); }
+  .container{ padding: 0; }
+  .hero{ padding: calc(var(--space-xl) * 1.2) 0; }
+  /* Two-column layout for product pages */
+  .page-main {
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    gap: var(--space-lg);
+    align-items:start;
+  }
+  .nav a{ padding: var(--space-sm) .75rem; }
+}
+
+/* Very large screens */
+@media (min-width: 1200px)
+{
+  .products { grid-template-columns: repeat(4, 1fr); }
+}
+
+/* =========================
+   Accessibility helpers
+   IA#2: UX & Accessibility
+   ========================= */
+.sr-only
+{
+  position:absolute !important;
+  width:1px; height:1px;
+  padding:0; margin:-1px;
+  overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0;
+}
+
+/* Focus styles for keyboard users */
+a:focus, button:focus, input:focus 
+{
+  outline: 3px solid rgba(46,125,50,0.15);
+  outline-offset: 2px;
+}
+
+/* =========================
+   Small print / About & Footer student info
+   IA#2: About Us content requirement
+   ========================= */
+.about-card
+{
+  padding: var(--space-md);
+  border-radius: var(--radius-md);
+  background: white;
+  box-shadow: var(--shadow);
+}
